@@ -1,0 +1,33 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment
+.env
+.venv
+env/
+venv/
+ENV/
+
+# Docker
+.dockerignore
+
+# Virtualenv
+bin/
+include/
+lib/
+share/
+
+# Model Files (Optional)
+# Jika kamu tidak ingin upload file model yang berat, uncheck baris di bawah
+# *.pkl
+# *.joblib
+
+# OS Metadata
+.DS_Store
+Thumbs.db
+
+# Thonny or IDE
+.replit
+.thonny/
