@@ -20,24 +20,29 @@ Pastikan Anda sudah menginstal library yang dibutuhkan:
 ```bash
 pip install -r requirements.txt
 ```
-###2. Jalankan API
+### 2. Jalankan API
 ```bash
 cd api
 uvicorn main:app --reload
 ```
-###3. Jalankan Dashboard
+### 3. Jalankan Dashboard
 Buka terminal baru, lalu:
 
 ```bash
 cd dashboard
 streamlit run app_ui.py
 ```
-🧪 Skenario Pengujian Logic
-Sistem ini telah dikalibrasi dengan Threshold 70% untuk memberikan keseimbangan antara keamanan bank dan kesempatan bagi nasabah.
+## 🧪 Skenario Pengujian Logic
 
-Skenario						Karakteristik								Hasil Diharapkan
-Si Kaya 						NakalIncome Tinggi + Pernah Gagal Bayar		Rejected (Kena Guardrail)
-Pekerja Jujur					Income Sedang + Tidak Pernah Gagal Bayar	Approved
+Sistem ini telah dikalibrasi dengan **Threshold 70%** dan dilengkapi dengan *Guardrails* manual untuk menangani kasus anomali. Berikut adalah hasil pengujian skenario utama:
+
+| Nama Skenario | Profil Nasabah | Input Kunci | Hasil AI (Probabilitas) | Status Akhir |
+| :--- | :--- | :--- | :--- | :--- |
+| **Si Kaya Nakal** | Pendapatan sangat tinggi, tapi punya riwayat buruk. | `PriorDefault: Ya`, `Income: 500.000` | **49%** (Kena Guardrail) | ❌ **Rejected** |
+| **Pekerja Jujur** | Pendapatan menengah, riwayat keuangan bersih. | `PriorDefault: Tidak`, `Income: 5.000` | **72%** (Lolos Threshold) | ✅ **Approved** |
+
+### Penjelasan Logika Guardrail:
+Sistem secara otomatis memotong probabilitas kelulusan sebesar **50%** jika fitur `PriorDefault` bernilai **Ya**. Hal ini memastikan bahwa karakter (riwayat pembayaran) memiliki bobot yang lebih tinggi daripada sekadar angka pendapatan.
 
 🐳 Docker Support
 Project ini sudah dilengkapi dengan Dockerfile dan docker-compose.yml untuk deployment menggunakan kontainer.
